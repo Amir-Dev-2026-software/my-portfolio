@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Management System Code</title>
+</head>
+<body>
+
+    <h1>Hospital Management System Using Python</h1>
+
+    <pre>
+       print("=" * 29)
+print("| Hospital Management System |")
+print("=" * 29)
+
+# Registration
+print("-"*25)
+print("| Register Your Account |")
+print("-" * 25)
+
+username = input("Enter User name: ")
+gender = input("Enter Your Gender: ")
+
+pin1 = input("Create Password: ")
+pin_Confirm = input("Confirm Password: ")
+
+if pin1 == pin_Confirm:
+    print("\nYour Account is Created Successfully")
+    print("." * 20)
+
+    # Login
+    print("Log in Your Account")
+    print("." * 20)
+
+    Username = input("Enter User name: ")
+
+    if Username == username:
+        password = input("Enter Your Password: ")
+
+        if password == pin1:
+            print("Log in successful")
+
+            # Patient report loop starts after login
+            # Appointment Slots
+
+            slots = ["09:00 AM", "10:00 AM", "11:00 AM","02:00 PM", "03:00 PM", "04:00 PM"]
+            booked_slots = []
+            while True:
+                print("=" * 29)
+                print("| Welcome to City Hospital |")
+                print("=" * 29)
+
+                print("-" * 23)
+                print(" Patient Information ")
+                print("-" * 23)
+
+                # Initialize appointment and medicine values for this patient
+                appointment_time = "Not booked"
+                total = 0
+
+                name = input("Enter Patient Name: ")
+                age = int(input("Enter Patient Age: "))
+
+                if age <= 0:
+                    print("Invalid age")
+
+                elif age < 13:
+                    print("Age Category: Child")
+
+                elif age < 18:
+                    print("Age Category: Minor")
+
+                elif age < 60:
+                    print("Age Category: Adult")
+
+                else:
+                    print("Age Category: Senior Citizen")
+
+                if age > 0:
+                    num = input("Emergency Contact No: ")
+                    address = input("Enter Patient Address: ")
+
+
+                    print("\nAvailable Symptoms:")
+                    print("=" * 90)
+
+                    print("Fever                 Cough                 Sore throat           Headache")
+                    print("Tooth pain            Gum problem           Dental check up       Skin rash")
+                    print("Itching               Eye pain              Eye problem            Blurred vision")
+                    print("Bone or joint pain    Bone fracture         Stomach pain           Indigestion")
+                    print("Diarrhea              Chest burning         Chest discomfort       Heart problem")
+                    print("Shortness of breath   Ear problem            Nose problem           Urinary problem")
+                    print("Migraines             Tremors               Memory Problem         Balance Problem")
+                    print("High blood sugar      Accident")
+
+                    print("=" * 90)
+
+                    symptom = input("\nEnter your symptom: ").strip().lower()
+
+                    # Department selection
+                    if symptom == "fever" or symptom == "cough" or symptom == "sore throat" or symptom == "headache":
+                        department = "OPD"
+
+                    elif symptom == "tooth pain" or symptom == "gum problem" or symptom == "dental check up":
+                        department = "Dentistry"
+
+                    elif symptom == "skin rash" or symptom == "itching":
+                        department = "Dermatology"
+
+                    elif symptom == "eye pain" or symptom == "eye problem" or symptom == "blurred vision":
+                        department = "Ophthalmology"
+
+                    elif symptom == "bone or joint pain" or symptom == "bone fracture":
+                        department = "Orthopedics"
+
+                    elif symptom == "stomach pain" or symptom == "indigestion" or symptom == "diarrhea" or symptom == "chest burning":
+                        department = "Gastroenterology"
+
+                    elif symptom == "urinary problem":
+                        department = "Urology"
+
+                    elif symptom == "heart problem":
+                        department = "Cardiology"
+
+                    elif symptom == "migraines" or symptom == "tremors" or symptom == "memory problem" or symptom == "balance problem":
+                        department = "Neurology"
+
+                    elif symptom == "ear problem" or symptom == "nose problem":
+                        department = "ENT"
+
+                    elif symptom == "high blood sugar":
+                        department = "Endocrinology"
+
+                    elif symptom == "shortness of breath" or symptom == "chest discomfort" or symptom == "accident":
+                        department = "Emergency Ward"
+
+                    else:
+                        department = "Hospital Reception"
+
+                    print("\nDepartment:", department)
+
+                    # Possible condition mapping
+                    if symptom == "fever":
+                        possible_condition = "Possible fever-related illness; further evaluation needed"
+
+                    elif symptom == "cough":
+                        possible_condition = "Possible respiratory infection or allergy"
+
+                    elif symptom == "sore throat":
+                        possible_condition = "Possible throat infection or irritation"
+
+                    elif symptom == "headache":
+                        possible_condition = "Possible tension headache or migraine"
+
+                    elif symptom == "tooth pain":
+                        possible_condition = "Possible dental cavity or tooth problem"
+
+                    elif symptom == "gum problem":
+                        possible_condition = "Possible gum inflammation"
+
+                    elif symptom == "dental check up":
+                        possible_condition = "Routine dental assessment required"
+
+                    elif symptom == "skin rash":
+                        possible_condition = "Possible skin irritation or dermatitis"
+
+                    elif symptom == "itching":
+                        possible_condition = "Possible skin allergy or irritation"
+
+                    elif symptom == "eye pain":
+                        possible_condition = "Eye condition requiring examination"
+
+                    elif symptom == "eye problem":
+                        possible_condition = "Further eye examination required"
+
+                    elif symptom == "blurred vision":
+                        possible_condition = "Possible vision problem requiring assessment"
+
+                    elif symptom == "bone or joint pain":
+                        possible_condition = "Possible joint or musculoskeletal condition"
+
+                    elif symptom == "bone fracture":
+                        possible_condition = "Possible fracture; examination and imaging may be needed"
+
+                    elif symptom == "stomach pain":
+                        possible_condition = "Possible digestive or abdominal condition"
+
+                    elif symptom == "indigestion":
+                        possible_condition = "Possible indigestion or acid-related problem"
+
+                    elif symptom == "diarrhea":
+                        possible_condition = "Possible gastrointestinal infection or irritation"
+
+                    elif symptom == "chest burning":
+                        possible_condition = "Possible acid reflux or another cause"
+
+                    elif symptom == "chest discomfort":
+                        possible_condition = "Urgent medical assessment required"
+
+                    elif symptom == "heart problem":
+                        possible_condition = "Possible cardiac condition requiring medical assessment"
+
+                    elif symptom == "shortness of breath":
+                        possible_condition = "Urgent assessment of breathing required"
+
+                    elif symptom == "ear problem":
+                        possible_condition = "Possible ear condition requiring examination"
+
+                    elif symptom == "nose problem":
+                        possible_condition = "Possible nasal or sinus condition"
+
+                    elif symptom == "urinary problem":
+                        possible_condition = "Possible urinary tract or bladder condition"
+
+                    elif symptom == "migraines":
+                        possible_condition = "Possible migraine; further assessment needed"
+
+                    elif symptom == "tremors":
+                        possible_condition = "Tremors requiring further assessment"
+
+                    elif symptom == "memory problem":
+                        possible_condition = "Memory concern requiring further assessment"
+
+                    elif symptom == "balance problem":
+                        possible_condition = "Balance or coordination concern requiring assessment"
+
+                    elif symptom == "high blood sugar":
+                        possible_condition = "Possible elevated blood glucose"
+
+                    elif symptom == "accident":
+                        possible_condition = "Injury assessment required"
+
+                    else:
+                        possible_condition = "Further medical assessment required"
+
+                    # Doctor selection
+                    if department == "Hospital Reception":
+                        print("Please consult Hospital Reception for guidance.")                                                   
+                    else:
+                        if department == "Cardiology":
+                            print("\nCardiology Department")
+                            print("."*23)
+                            print("1. Dr. Ahmed Hassan - Male Cardiologist")
+                            print("   Consultation Fee: Rs. 2000")
+                            print("2. Dr. Aisha Malik - Female Cardiologist")
+                            print("   Consultation Fee: Rs. 2000")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Ahmed Hassan"
+                                fee = 2000
+                            elif doctor == "2":
+                                doctor_name = "Dr. Aisha Malik"
+                                fee = 2000
+
+                        elif department == "Dentistry":
+                            print("\nDentistry Department")
+                            print("."*23)
+                            print("1. Dr. Ali Raza - Male Dentist")
+                            print("   Consultation Fee: Rs. 1500")
+                            print("2. Dr. Sana Ahmed - Female Dentist")
+                            print("   Consultation Fee: Rs. 1500")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Ali Raza"
+                                fee = 1500
+                            elif doctor == "2":
+                                doctor_name = "Dr. Sana Ahmed"
+                                fee = 1500
+
+                        elif department == "Dermatology":
+                            print("\nDermatology Department")
+                            print("."*23)
+                            print("1. Dr. Hamza Khan - Male Dermatologist")
+                            print("   Consultation Fee: Rs. 1800")
+                            print("2. Dr. Hira Shah - Female Dermatologist")
+                            print("   Consultation Fee: Rs. 1800")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Hamza Khan"
+                                fee = 1800
+                            elif doctor == "2":
+                                doctor_name = "Dr. Hira Shah"
+                                fee = 1800
+
+                        elif department == "Ophthalmology":
+                            print("\nOphthalmology Department")
+                            print("."*23)
+                            print("1. Dr. Usman Tariq - Male Ophthalmologist")
+                            print("   Consultation Fee: Rs. 1600")
+                            print("2. Dr. Maham Noor - Female Ophthalmologist")
+                            print("   Consultation Fee: Rs. 1600")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Usman Tariq"
+                                fee = 1600
+                            elif doctor == "2":
+                                doctor_name = "Dr. Maham Noor"
+                                fee = 1600
+
+                        elif department == "Orthopedics":
+                            print("\nOrthopedics Department")
+                            print("."*23)
+                            print("1. Dr. Bilal Ahmed - Male Orthopedic Surgeon")
+                            print("   Consultation Fee: Rs. 2000")
+                            print("2. Dr. Eman Ali - Female Orthopedic Surgeon")
+                            print("   Consultation Fee: Rs. 2000")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Bilal Ahmed"
+                                fee = 2000
+                            elif doctor == "2":
+                                doctor_name = "Dr. Eman Ali"
+                                fee = 2000
+
+                        elif department == "Gastroenterology":
+                            print("\nGastroenterology Department")
+                            print("."*23)
+                            print("1. Dr. Fahad Malik - Male Gastroenterologist")
+                            print("   Consultation Fee: Rs. 1800")
+                            print("2. Dr. Zara Hussain - Female Gastroenterologist")
+                            print("   Consultation Fee: Rs. 1800")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Fahad Malik"
+                                fee = 1800
+                            elif doctor == "2":
+                                doctor_name = "Dr. Zara Hussain"
+                                fee = 1800
+
+                        elif department == "Urology":
+                            print("\nUrology Department")
+                            print("."*23)
+                            print("1. Dr. Saad Qureshi - Male Urologist")
+                            print("   Consultation Fee: Rs. 1700")
+                            print("2. Dr. Mehwish Khan - Female Urologist")
+                            print("   Consultation Fee: Rs. 1700")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Saad Qureshi"
+                                fee = 1700
+                            elif doctor == "2":
+                                doctor_name = "Dr. Mehwish Khan"
+                                fee = 1700
+
+                        elif department == "Neurology":
+                            print("\nNeurology Department")
+                            print("."*23)
+                            print("1. Dr. Ahmed Raza - Male Neurologist")
+                            print("   Consultation Fee: Rs. 2200")
+                            print("2. Dr. Fatima Noor - Female Neurologist")
+                            print("   Consultation Fee: Rs. 2200")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Ahmed Raza"
+                                fee = 2200
+                            elif doctor == "2":
+                                doctor_name = "Dr. Fatima Noor"
+                                fee = 2200
+
+                        elif department == "ENT":
+                            print("\nENT Department")
+                            print("."*23)
+                            print("1. Dr. Usman Ali - Male ENT Specialist")
+                            print("   Consultation Fee: Rs. 1500")
+                            print("2. Dr. Areeba Khan - Female ENT Specialist")
+                            print("   Consultation Fee: Rs. 1500")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Usman Ali"
+                                fee = 1500
+                            elif doctor == "2":
+                                doctor_name = "Dr. Areeba Khan"
+                                fee = 1500
+
+                        elif department == "Endocrinology":
+                            print("\nEndocrinology Department")
+                            print("."*23)
+                            print("1. Dr. Hassan Raza - Male Endocrinologist")
+                            print("   Consultation Fee: Rs. 1800")
+                            print("2. Dr. Amina Tariq - Female Endocrinologist")
+                            print("   Consultation Fee: Rs. 1800")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Hassan Raza"
+                                fee = 1800
+                            elif doctor == "2":
+                                doctor_name = "Dr. Amina Tariq"
+                                fee = 1800
+
+                        elif department == "OPD":
+                            print("\nOPD Department")
+                            print("."*23)
+                            print("1. Dr. Ali Hassan - Male General Physician")
+                            print("   Consultation Fee: Rs. 1200")
+                            print("2. Dr. Sana Malik - Female General Physician")
+                            print("   Consultation Fee: Rs. 1200")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Ali Hassan"
+                                fee = 1200
+                            elif doctor == "2":
+                                doctor_name = "Dr. Sana Malik"
+                                fee = 1200
+
+                        elif department == "Emergency Ward":
+                            print("\nEmergency Ward")
+                            print("."*23)
+                            print("1. Dr. Bilal Hassan - Male Emergency Physician")
+                            print("   Consultation Fee: Rs. 3000")
+                            print("2. Dr. Ayesha Raza - Female Emergency Physician")
+                            print("   Consultation Fee: Rs. 3000")
+                            print("."*23)
+                            doctor = input("Select Doctor (1 or 2): ")
+
+                            if doctor == "1":
+                                doctor_name = "Dr. Bilal Hassan"
+                                fee = 3000
+                            elif doctor == "2":
+                                doctor_name = "Dr. Ayesha Raza"
+                                fee = 3000
+
+                        if department != "Hospital Reception":
+                            if doctor in ("1", "2"):
+                                print("\nSelected Doctor:", doctor_name)
+                                print("Consultation Fee: Rs.", fee)
+                                print("\nAppointment Slots")
+
+                                while True:
+                                    for i in range(1, 7):
+                                        if i in booked_slots:
+                                            print(i, slots[i - 1], "- Booked")
+                                        else:
+                                            print(i, slots[i - 1], "- Available")
+
+                                    choice = int(input("Select Slot (1-6): "))
+
+                                    if choice < 1 or choice > 6:
+                                        print("Invalid slot. Try again.")
+                                    elif choice in booked_slots:
+                                        print("This slot is already booked. Choose another.")
+                                    else:
+                                        booked_slots.append(choice)
+                                        appointment_time = slots[choice - 1]
+                                        print("\nAppointment Confirmed!")
+                                        print("Patient Name:", name)
+                                        print("Doctor Name:", doctor_name)
+                                        print("Department:", department)
+                                        print("Appointment Time:", appointment_time)
+                                        break
+
+
+                                print("\nYour appointment is ready!")
+                                print("Please reach out to your doctor for further guidance.")                                                                    
+                                print("\nDoctor's Assessment")
+                                print("."*23)
+                                print("Possible Condition:", possible_condition)
+                                print("Note: This is not a confirmed diagnosis.")
+                                price_test = 0
+                                valid_test = True
+
+                                test = input("\nDoes Dr. recommend any test?\n(yes/no): ").strip().lower()
+                                if test == "yes":
+                                    print("\nAvailable Medical Tests")
+                                    print("=" * 25)
+                                    print("1. Blood Test")
+                                    print("2. Blood Sugar Test")
+                                    print("3. X-Ray")
+                                    print("4. ECG")
+                                    print("5. Urine Test")
+                                    print("6. Ultrasound")
+
+                                    choice = input("\nSelect a test (1-6): ")
+
+                                    if choice == "1":
+                                        test_name = "Blood Test"
+                                        price_test = 1000
+
+                                    elif choice == "2":
+                                        test_name = "Blood Sugar Test"
+                                        price_test = 1000
+
+                                    elif choice == "3":
+                                        test_name = "X-Ray"
+                                        price_test = 1200
+
+                                    elif choice == "4":
+                                        test_name = "ECG"
+                                        price_test = 1500
+
+                                    elif choice == "5":
+                                        test_name = "Urine Test"
+                                        price_test = 800
+
+                                    elif choice == "6":
+                                        test_name = "Ultrasound"
+                                        price_test = 800
+
+                                    else:
+                                        print("Invalid test selection")
+                                        valid_test = False
+
+                                    if valid_test:
+                                        print("\nSelected Test:", test_name)
+
+                                        test_confirm = input("\nWould you like to get this test at our hospital? (yes/no): ").strip().lower()
+                                            
+                                        if test_confirm == "yes":
+                                            print("Test added to your hospital bill.") 
+                                            print("Test Price: Rs.", price_test)
+                                        
+                                        elif test_confirm == "no":
+                                            print("You have chosen not to get this test at our hospital.")
+                                                
+                                            print("Test fee will not be added to your bill.")  
+                                            
+                                            price_test = 0
+
+                                        else:
+                                            print("Invalid response.")
+                                            valid_test = False
+
+                                elif test == "no":
+                                    print("Thank you for consulting our doctor.")
+                                        
+                                else:
+                                    print("Invalid test response")
+                                    valid_test = False
+
+
+                    # Medicine Purchase Module
+
+                                print("\nMedicine Purchase")
+                                print("1. Paracetamol - Rs. 50")
+                                print("2. Cough Syrup - Rs. 180")
+                                print("3. Antibiotic - Rs. 250")
+                                print("4. Allergy Medicine - Rs. 120")
+
+                                medicine = int(input("Select Medicine (1-4): "))
+                                quantity = int(input("Enter Quantity: "))
+
+                                if quantity <= 0:
+                                    print("Invalid quantity.")
+
+                                elif medicine == 1:
+                                    medicine_name = "Paracetamol"
+                                    price = 50
+                                    total = price * quantity
+
+                                elif medicine == 2:
+                                    medicine_name = "Cough Syrup"
+                                    price = 180
+                                    total = price * quantity
+
+                                elif medicine == 3:
+                                    medicine_name = "Antibiotic"
+                                    price = 250
+                                    total = price * quantity
+
+                                elif medicine == 4:
+                                    medicine_name = "Allergy Medicine"
+                                    price = 120
+                                    total = price * quantity
+
+                                else:
+                                    print("Invalid medicine selection.")
+                                    total = 0
+
+                                if quantity > 0 and medicine in (1, 2, 3, 4):
+                                    print("\nMedicine Purchase Receipt")
+                                    print("Medicine:", medicine_name)
+                                    print("Quantity:", quantity)
+                                    print("Price per Unit: Rs.", price)
+                                    print("Total Bill: Rs.", total)
+
+                                if valid_test:
+                                    # Senior citizen discount on consultation fee only
+                                    if age >= 60:
+                                        discount = fee * 20 / 100
+                                    else:
+                                        discount = 0
+
+                                    final_consultation_fee = fee - discount
+                                    final_bill = final_consultation_fee + price_test + total
+
+                                    print("\nConsultation Fee: Rs.", fee)
+                                    print("Senior Citizen Discount: Rs.",discount)
+                                    print("Discounted Consultation Fee: Rs.",final_consultation_fee)
+                                    print("Test Fee: Rs.", price_test)
+                                    print("Final Bill: Rs.", final_bill)
+
+                                    print("\n" + "=" * 32)
+                                    print("          CITY HOSPITAL")
+                                    print("=" * 32)
+
+                                    print("\nPatient Report")
+                                    print("-" * 32)
+
+                                    print("Patient Name:", name)
+                                    print("Contact Number:", num)
+                                    print("Address:", address)
+                                    print("Age:", age)
+
+                                    if age < 13:
+                                        print("Age Category: Child")
+                                    elif age < 18:
+                                        print("Age Category: Minor")
+                                    elif age < 60:
+                                        print("Age Category: Adult")
+                                    else:
+                                        print("Age Category: Senior Citizen")
+
+                                    print("Symptom:", symptom)
+                                    print("Assigned Department:", department)
+                                    print("Examined by:", doctor_name)
+                                    print("Possible Condition:", possible_condition)
+                                    print("Appointment Time:", appointment_time)
+                                    print("Medicine Total: Rs.", total)
+                                    print("Consultation Fee: Rs.", fee)
+                                    print("Senior Citizen Discount: Rs.", discount)
+                                    print("Consultation Fee After Discount: Rs.", final_consultation_fee)
+                                    print("Test Fee: Rs.", price_test)
+                                    print("Total Bill: Rs.", final_bill)
+                                    print("-" * 35)
+                                    print("Thank you for visiting City Hospital")
+                                    print("-" * 35)
+                                else:
+                                    print("Invalid doctor selection")
+
+                    # Ask about the next patient after each report attempt
+                    another = input("\nDo you want to create another patient's report? (yes/no): " ).strip().lower()
+
+                    if another == "yes":
+                        continue
+
+                    elif another == "no":
+                        print("Thank you for using City Hospital.")
+                        break
+
+                    else:
+                        print("Invalid response. Exiting the system.")
+                        break
+
+            else:
+                print("Wrong Password")
+
+        else:
+            print("Invalid User name")
+
+else:
+    print("Passwords do not match. Account not created.")
+
+    </pre>
+
+</body>
+</html>

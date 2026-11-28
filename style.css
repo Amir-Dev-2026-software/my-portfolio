@@ -1,0 +1,59 @@
+
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: rgb(18, 18, 18);
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+#navbg {
+    background-color: rgb(15, 23, 42);
+}
+
+h1 {
+    color: rgb(56, 189, 248);
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: rgb(250, 204, 21);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: rgb(125, 211, 252);
+    margin-bottom: 10px;
+}
+
+p {
+    color: rgb(203, 213, 225);
+    margin-bottom: 15px;
+}
+
+a {
+    color: rgb(203, 213, 225);
+    text-decoration: none;
+}
+
+a:hover {
+    color: rgb(125, 211, 252);
+    background-color: rgb(51, 65, 85);
+}
+
+/* Center the profile picture */
+main > a {
+    display: block;
+    text-align: center;
+}
+
+footer {
+    background-color: rgb(15, 23, 42);
+    text-align: center;
+}
+

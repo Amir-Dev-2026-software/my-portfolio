@@ -1,0 +1,139 @@
+
+/* Universal Selector */
+* {
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: normal;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    background-color: rgb(18, 18, 18);
+    color: rgb(203, 213, 225);
+}
+
+/* Header Section */
+header {
+    background-color: rgb(30, 41, 59);
+    color: rgb(203, 213, 225);
+    text-align: center;
+}
+
+header h1 {
+    color: rgb(56, 189, 248);
+    font-size: 36px;
+}
+
+header p {
+    color: rgb(203, 213, 225);
+    font-size: 17px;
+    font-weight: normal;
+}
+
+/* Matriculation Section */
+.matriculation {
+    background-color: rgb(30, 41, 59);
+    color: rgb(203, 213, 225);
+}
+
+.matriculation h2 {
+    color: rgb(250, 204, 21);
+}
+
+.matriculation p:first-of-type {
+    color: rgb(203, 213, 225);
+}
+
+.matriculation ul {
+    color: rgb(203, 213, 225);
+}
+
+.matriculation h3 {
+    color: rgb(125, 211, 252);
+}
+
+.matriculation p:last-of-type {
+    color: rgb(203, 213, 225);
+}
+
+/* Intermediate Section */
+.intermediate {
+    background-color: rgb(30, 41, 59);
+    color: rgb(203, 213, 225);
+}
+
+.intermediate h2 {
+    color: rgb(250, 204, 21);
+}
+
+.intermediate p:first-of-type {
+    color: rgb(203, 213, 225);
+}
+
+.intermediate span {
+    color: rgb(125, 211, 252);
+}
+
+.intermediate ul {
+    color: rgb(203, 213, 225);
+}
+
+.intermediate h3 {
+    color: rgb(125, 211, 252);
+}
+
+.intermediate p:last-of-type {
+    color: rgb(203, 213, 225);
+}
+
+/* University Section */
+.university {
+    background-color: rgb(30, 41, 59);
+    color: rgb(203, 213, 225);
+}
+
+.university h2 {
+    color: rgb(250, 204, 21);
+}
+
+.university p {
+    color: rgb(203, 213, 225);
+}
+
+.university h3 {
+    color: rgb(125, 211, 252);
+}
+
+.university h4 {
+    color: rgb(125, 211, 252);
+}
+
+.university ul {
+    color: rgb(203, 213, 225);
+}
+
+.university li {
+    color: rgb(203, 213, 225);
+}
+
+.university nav {
+    background-color: rgb(15, 23, 42);
+}
+
+.university a {
+    color: rgb(125, 211, 252);
+}
+
+/* Future Academic Goals Section */
+.future-goals {
+    background-color: rgb(30, 41, 59);
+    color: rgb(203, 213, 225);
+}
+
+.future-goals h2 {
+    color: rgb(250, 204, 21);
+}
+
+.future-goals p {
+    color: rgb(203, 213, 225);
+}

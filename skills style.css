@@ -1,0 +1,92 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #101C32;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Main Wrapper to align Header, Cards, and Footer */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    background-color: #192A45;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border-left: 5px solid #7CB8FF; /* Accent border for modern look */
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #C3D0E3;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+/* Responsive Grid Layout */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    list-style: none;
+}
+
+/* Individual Cards */
+.skill-card {
+    background-color: #192A45;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #253D60;
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.skill-card:hover {
+    background-color: #203658;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-color: #7CB8FF;
+}
+
+.skill-card h2 {
+    font-size: 20px;
+    color: #7CB8FF;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2C4770;
+}
+
+.skill-card ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    color: #E2E8F0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Footer */
+footer {
+    background-color: #192A45;
+    color: #C3D0E3;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+    font-size: 14px;
+}
